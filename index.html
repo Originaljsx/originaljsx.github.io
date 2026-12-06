@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jacob Spier">
+  <meta name="description" content="Personal website for Jacob Spier. Research, interests, and games.">
+  <title>Jacob Spier</title>
+  <style>
+    body {
+      max-width: 650px;
+      margin: 50px auto;
+      padding: 0 16px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16px;
+      line-height: 1.4;
+      color: #000;
+      background: #fff;
+    }
+    h1 { font-size: 40px; line-height: 1.2; margin: 0 0 24px; }
+    li { margin-bottom: 4px; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 6px 16px;
+      margin: 24px 0;
+    }
+    nav button {
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: #0000ee;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    nav button[aria-expanded="true"] {
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Jacob Spier</h1>
+
+  <p>
+    I'm a master's student in computer science at NYU's
+    <a href="https://cims.nyu.edu/">Courant Institute</a> and a research intern at
+    <a href="https://www.jpl.nasa.gov/">NASA's Jet Propulsion Laboratory</a>.
+  </p>
+  <p>
+    I work on machine learning for remote sensing, primarily with data from the
+    <a href="https://swot.jpl.nasa.gov/">SWOT</a> satellite and the
+    <a href="https://ecco-group.org/">ECCO</a> llc4320v2 ocean simulation. I'm interested in submesoscale
+    ocean dynamics and fronts, and in using generative diffusion models to reconstruct
+    the ocean from satellite data. Here's my <a href="https://github.com/originaljsx">GitHub</a>.
+  </p>
+  <p>I also enjoy logic puzzles like Nonograms and competitive video games.</p>
+
+  <nav aria-label="Sections">
+    <button type="button" aria-controls="about" aria-expanded="false">About</button>
+    <button type="button" aria-controls="research" aria-expanded="false">Research</button>
+    <button type="button" aria-controls="gaming" aria-expanded="false">Gaming</button>
+    <button type="button" aria-controls="contact" aria-expanded="false">Contact</button>
+  </nav>
+
+  <section id="about">
+    <p>
+      I am currently a <b>research intern at NASA's Jet Propulsion Laboratory</b> and a
+      <b>master's student in computer science at the Courant Institute, NYU</b>. My interests
+      sit between machine learning, oceanography from space, and the tools that make
+      scientific data easier to use.
+    </p>
+    <p>
+      I'm also a competitive gamer. I've been Rank 1 in <i>World of Warcraft</i> arena multiple
+      times and Rank 1 in <i>Final Fantasy XIV</i> Crystalline Conflict. I also like logic
+      puzzles like Nonograms.
+    </p>
+  </section>
+
+  <section id="research">
+    <p>
+      <b>Remote sensing:</b> I work primarily with SWOT (Surface Water and Ocean Topography),
+      which measures sea surface height in wide swaths. I focus on submesoscale features and fronts.
+    </p>
+    <p>
+      <b>Lee waves:</b> I use SWOT to study topographic lee waves in the Gulf Stream, and
+      <a href="spier-swot-2026-lee-waves.pdf">presented this work</a> at the 2026 SWOT Science
+      Team Meeting.
+    </p>
+    <p>
+      <b>Frontal eddies:</b> I study the short-lived eddies that form along the edge of the Gulf
+      Stream. I made the figures for
+      <a href="https://www.earthdata.nasa.gov/learn/data-in-action/from-sea-surface-sea-life-swot-pace-nisar-watch-gulf-stream-frontal-eddies">a NASA Earthdata story</a>
+      on observing them with SWOT, PACE, and NISAR within hours of each other, and built a
+      <a href="https://github.com/Originaljsx/swot-eddy-ml">machine learning detector</a> that
+      finds them in SWOT data.
+    </p>
+    <p>
+      <b>AI for science:</b> I'm interested in machine learning for scientific problems,
+      especially ones where the observations are sparse or incomplete.
+    </p>
+    <p>
+      <b>Generative reconstruction:</b> I use score-based data assimilation (SDA) and generative
+      diffusion to reconstruct full fields from partial satellite data, with priors learned from
+      ECCO llc4320v2.
+    </p>
+    <p>
+      <b>Zarr and GeoZarr:</b> I'm interested in <a href="https://zarr.dev/">Zarr</a> and
+      <a href="https://geozarr.org/">GeoZarr</a> for making scientific data easier to access,
+      analyze, and visualize.
+    </p>
+    <p>
+      <b>Data visualization:</b> I built a
+      <a href="https://originaljsx.github.io/swot-viewer/">SWOT viewer</a> for exploring 250 m
+      SWOT data on an interactive map in the browser.
+    </p>
+    <p>
+      <b>Stochastic processes:</b> I'm also interested in stochastic processes, including Markov
+      chains and the processes that underlie diffusion models.
+    </p>
+  </section>
+
+  <section id="gaming">
+    <p>I primarily enjoy MMO PvP, card games, and MOBAs. Some accomplishments:</p>
+    <ul>
+      <li>Multiple-time Rank 1 in <i>World of Warcraft</i> arena</li>
+      <li>Rank 1 in <i>Final Fantasy XIV</i> Crystalline Conflict</li>
+      <li>CCRC 2026 Champion</li>
+      <li>Masters in <i>League of Legends</i></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <p>Feel free to email me at <a href="mailto:jacob.spier1@gmail.com">jacob.spier1@gmail.com</a>.</p>
+    <p>You can also find me on GitHub at <a href="https://github.com/originaljsx">originaljsx</a>.</p>
+  </section>
+
+  <script>
+    // Sections start collapsed. Without JavaScript they all stay visible.
+    const tabs = [...document.querySelectorAll("nav button")];
+    function show(selected) {
+      for (const tab of tabs) {
+        const open = tab === selected;
+        tab.setAttribute("aria-expanded", open);
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !open;
+      }
+    }
+    for (const tab of tabs) {
+      tab.addEventListener("click", () =>
+        show(tab.getAttribute("aria-expanded") === "true" ? null : tab));
+    }
+    show(null);
+  </script>
+</body>
+</html>
